@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Hey Sanju</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ffd1e8, #fff0f7, #ffe3f1);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #ffc0dd;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: 0 12px 35px rgba(255, 20, 147, 0.28);
+    }
+
+    h1 {
+      margin: 8px 0 12px;
+      color: #ff1493;
+      font-size: 32px;
+      line-height: 1.2;
+      text-shadow: 2px 2px #ffe2f0;
+    }
+
+    p {
+      color: #c72578;
+      font-size: 19px;
+      line-height: 1.45;
+      margin: 12px 0 22px;
+    }
+
+    .cutie-emojis {
+      font-size: 25px;
+      margin: 8px 0;
+      animation: softGlow 1.5s infinite alternate;
+    }
+
+    .dudu {
+      font-size: 86px;
+      margin: 10px 0;
+      animation: bounce 1.5s infinite;
+    }
+
+    .hand {
+      display: inline-block;
+      animation: wave 0.8s infinite;
+      transform-origin: bottom center;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 30px;
+      font-size: 15.5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 7px;
+      box-shadow: 0 7px 18px rgba(255, 20, 147, 0.35);
+      transition: 0.25s;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 23px;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart1 { left: 6%; animation-delay: 0s; }
+    .heart2 { left: 18%; animation-delay: 1s; font-size: 28px; }
+    .heart3 { left: 34%; animation-delay: 2s; font-size: 21px; }
+    .heart4 { left: 51%; animation-delay: 0.6s; font-size: 30px; }
+    .heart5 { left: 68%; animation-delay: 1.7s; font-size: 24px; }
+    .heart6 { left: 84%; animation-delay: 3s; font-size: 27px; }
+    .heart7 { left: 12%; animation-delay: 4s; font-size: 20px; }
+    .heart8 { left: 75%; animation-delay: 4.5s; font-size: 22px; }
+
+    /* Second page loading */
+    .loading-title {
+      color: #ff1493;
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .loading-box {
+      width: 100%;
+      height: 34px;
+      background: #ffe1f0;
+      border: 3px solid #ff9ccc;
+      border-radius: 40px;
+      overflow: hidden;
+      margin: 18px 0 12px;
+      box-shadow: inset 0 0 12px rgba(255, 105, 180, 0.3);
+    }
+
+    .loading-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff80c0, #ff1493, #ff9bd2);
+      border-radius: 40px;
+      position: relative;
+      transition: width 0.06s linear;
+    }
+
+    .loading-fill::after {
+      content: "💖";
+      position: absolute;
+      right: -8px;
+      top: -5px;
+      font-size: 28px;
+      animation: heartBeat 0.7s infinite;
+    }
+
+    .percent {
+      color: #d63384;
+      font-size: 27px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .final-message {
+      display: none;
+      color: #ff1493;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 16px 0 4px;
+      animation: softGlow 1s infinite alternate;
+    }
+
+    .something-btn {
+      display: none;
+      margin-top: 14px;
+    }
+
+    /* Third page */
+    #page3 {
+      align-items: flex-start;
+      padding: 12px;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #ffd1e8, #fff0f7, #ffe3f1);
+    }
+
+    .friend-card {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #ffb9d8;
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 12px 35px rgba(255, 20, 147, 0.3);
+    }
+
+    .friend-title {
+      font-size: 28px;
+      color: #ff1493;
+      margin: 6px 0 10px;
+      text-shadow: 2px 2px #ffe1ef;
+    }
+
+    .top-photo-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 10px;
+    }
+
+    .friend-photo {
+      width: 135px;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #ff9ccc;
+      background: white;
+      box-shadow: 0 8px 25px rgba(255, 20, 147, 0.35);
+      animation: photoGlow 1.8s infinite alternate;
+    }
+
+    .message-photo-box {
+      width: 100%;
+      min-height: 390px;
+      border-radius: 24px;
+      border: 3px solid #ffafd4;
+      overflow: hidden;
+      margin-top: 10px;
+      position: relative;
+      background-image:
+        linear-gradient(
+          rgba(255, 240, 248, 0.74),
+          rgba(255, 225, 242, 0.82)
+        ),
+        url("both.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: inset 0 0 20px rgba(255, 20, 147, 0.22);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 13px;
+    }
+
+    .message-photo-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(1.2px);
+    }
+
+    .friend-message {
+      position: relative;
+      z-index: 2;
+      color: #8f174f;
+      font-size: 15.6px;
+      line-height: 1.55;
+      font-weight: bold;
+      margin: 0;
+      text-align: center;
+      white-space: pre-line;
+      text-shadow:
+        1px 1px 2px white,
+        0 0 5px rgba(255,255,255,0.8);
+    }
+
+    #typeText::after {
+      content: "|";
+      color: #ff1493;
+      animation: blink 0.7s infinite;
+    }
+
+    .forever-text {
+      display: none;
+      color: #ff1493;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 15px 0 6px;
+      text-shadow: 1px 1px #ffe1ef;
+      animation: softGlow 1.2s infinite alternate;
+    }
+
+    .third-buttons {
+      margin-top: 8px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(22deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-22deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-13px);
+      }
+    }
+
+    @keyframes softGlow {
+      from {
+        transform: scale(1);
+        opacity: 0.86;
+      }
+
+      to {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.25);
+      }
+    }
+
+    @keyframes photoGlow {
+      from {
+        transform: scale(1);
+        box-shadow: 0 8px 25px rgba(255, 20, 147, 0.35);
+      }
+
+      to {
+        transform: scale(1.04);
+        box-shadow: 0 10px 35px rgba(255, 20, 147, 0.62);
+      }
+    }
+
+    @keyframes blink {
+      0%, 100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Mobile perfect adjustments */
+    @media (max-width: 390px) {
+      .page {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 22px 15px;
+        border-radius: 25px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      p {
+        font-size: 17.5px;
+      }
+
+      .dudu {
+        font-size: 76px;
+      }
+
+      .cutie-emojis {
+        font-size: 22px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 11px 18px;
+      }
+
+      .loading-title {
+        font-size: 22px;
+      }
+
+      .friend-card {
+        padding: 12px;
+        border-radius: 24px;
+      }
+
+      .friend-title {
+        font-size: 25px;
+      }
+
+      .friend-photo {
+        width: 118px;
+        height: 118px;
+      }
+
+      .message-photo-box {
+        min-height: 405px;
+        padding: 16px 11px;
+      }
+
+      .friend-message {
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+
+      .forever-text {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .friend-title {
+        font-size: 22px;
+      }
+
+      .friend-photo {
+        width: 105px;
+        height: 105px;
+      }
+
+      .message-photo-box {
+        min-height: 420px;
+      }
+
+      .friend-message {
+        font-size: 13.7px;
+        line-height: 1.45;
+      }
+
+      button {
+        font-size: 13px;
+        padding: 10px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts -->
+  <div class="floating-heart heart1">💖</div>
+  <div class="floating-heart heart2">💕</div>
+  <div class="floating-heart heart3">💗</div>
+  <div class="floating-heart heart4">💝</div>
+  <div class="floating-heart heart5">💞</div>
+  <div class="floating-heart heart6">💓</div>
+  <div class="floating-heart heart7">💘</div>
+  <div class="floating-heart heart8">❤️</div>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <h1>Hey Sanju 💖</h1>
+
+      <div class="cutie-emojis">
+        🥰 ✨ 🧸 🌸 💕
+      </div>
+
+      <div class="dudu">
+        🧸<span class="hand">👋</span>
+      </div>
+
+      <p>You are very cute ✨</p>
+
+      <button onclick="goToSecondPage()">Let's check your cuteness</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="card">
+      <h1>Checking Cuteness 💗</h1>
+
+      <div class="cutie-emojis">
+        😍 🫶 💗 🌷 ✨
+      </div>
+
+      <div class="dudu">🥰</div>
+
+      <div class="loading-title">Cuteness loading...</div>
+
+      <div class="loading-box">
+        <div class="loading-fill" id="loadingFill"></div>
+      </div>
+
+      <div class="percent" id="percentText">0%</div>
+
+      <div class="final-message" id="finalMessage">
+        Result: 1000000% Cute 😍
+      </div>
+
+      <button class="something-btn" id="somethingBtn" onclick="goToThirdPage()">
+        This is something for you
+      </button>
+
+      <br />
+
+      <button onclick="goBackToFirst()">Go Back</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="friend-card">
+      <h1 class="friend-title">Happy Friendship Day ❤️</h1>
+
+      <div class="top-photo-wrap">
+        <img src="bubu.jpeg" alt="Best friend photo" class="friend-photo" />
+      </div>
+
+      <div class="cutie-emojis">
+        💖 🫶 🧸 🌸 ✨
+      </div>
+
+      <div class="message-photo-box">
+        <p id="typeText" class="friend-message"></p>
+      </div>
+
+      <div class="forever-text" id="foreverText">
+        Thanks for being friend forever 💕
+      </div>
+
+      <div class="third-buttons">
+        <button onclick="goToSecondPageFromThird()">Back</button>
+        <button onclick="goToFirstPage()">Back to Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let loadingInterval;
+    let typingInterval;
+
+    const bestFriendMessage =
+      "Happy Best Friend Day ❤️\n\n" +
+      "You are not just my best friend, you are one of the most important people in my life. " +
+      "Your presence means so much to me, and I feel lucky to have you with me.\n\n" +
+      "Please never say “don’t message me anymore,” because talking to you matters to me. " +
+      "You are important for me, and I never want to lose this bond. " +
+      "Thank you for being special, caring, and irreplaceable in my life. 🫶";
+
+    function hideAllPages() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page3").classList.remove("active");
+    }
+
+    function goToSecondPage() {
+      clearInterval(typingInterval);
+      hideAllPages();
+      document.getElementById("page2").classList.add("active");
+      startLoading();
+    }
+
+    function startLoading() {
+      clearInterval(loadingInterval);
+
+      let percent = 0;
+
+      const loadingFill = document.getElementById("loadingFill");
+      const percentText = document.getElementById("percentText");
+      const finalMessage = document.getElementById("finalMessage");
+      const somethingBtn = document.getElementById("somethingBtn");
+
+      loadingFill.style.width = "0%";
+      percentText.innerText = "0%";
+      finalMessage.style.display = "none";
+      somethingBtn.style.display = "none";
+
+      loadingInterval = setInterval(function () {
+        percent++;
+
+        loadingFill.style.width = percent + "%";
+
+        if (percent < 100) {
+          percentText.innerText = percent + "%";
+        } else {
+          percentText.innerText = "1000000%";
+          finalMessage.style.display = "block";
+          somethingBtn.style.display = "inline-block";
+          clearInterval(loadingInterval);
+        }
+      }, 34);
+    }
+
+    function goToThirdPage() {
+      clearInterval(loadingInterval);
+      hideAllPages();
+      document.getElementById("page3").classList.add("active");
+      window.scrollTo(0, 0);
+      startTyping();
+    }
+
+    function startTyping() {
+      clearInterval(typingInterval);
+
+      const typeText = document.getElementById("typeText");
+      const foreverText = document.getElementById("foreverText");
+
+      typeText.innerText = "";
+      foreverText.style.display = "none";
+
+      let index = 0;
+
+      typingInterval = setInterval(function () {
+        if (index < bestFriendMessage.length) {
+          typeText.innerText += bestFriendMessage.charAt(index);
+          index++;
+        } else {
+          clearInterval(typingInterval);
+          foreverText.style.display = "block";
+        }
+      }, 40);
+    }
+
+    function goBackToFirst() {
+      clearInterval(loadingInterval);
+      clearInterval(typingInterval);
+      hideAllPages();
+      document.getElementById("page1").classList.add("active");
+    }
+
+    function goToSecondPageFromThird() {
+      clearInterval(typingInterval);
+      hideAllPages();
+      document.getElementById("page2").classList.add("active");
+      startLoading();
+    }
+
+    function goToFirstPage() {
+      clearInterval(loadingInterval);
+      clearInterval(typingInterval);
+      hideAllPages();
+      document.getElementById("page1").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
